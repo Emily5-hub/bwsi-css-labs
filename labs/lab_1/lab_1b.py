@@ -43,6 +43,15 @@ def actual_number(prompt: str) -> float:
             return number
         except ValueError:
             print("Please provide a valid number.") 
+def actual_operation(prompt: str) -> str:
+    valid_operations = {"add", "subtract", "multiply", "divide"}
+
+    while True: 
+        operation = input(prompt)
+        if operation in valid_operations:
+            return operation
+        else:
+            print("Invalid operation. Please choose from 'add', 'subtract', 'multiply', or 'divide'.")
 def main():
     
     print(f"===== Simple Calculator =====")
@@ -50,7 +59,7 @@ def main():
     # Ask the user for sample input    
     num1 = actual_number("Enter the first number: ")
     num2 = actual_number("Enter the second number: ")
-    operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+    operation = actual_operation("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
 
     # Perform the calculation and display the result
     result = simple_calculator(operation, num1, num2)
